@@ -2,6 +2,8 @@
 
 # 
 
+the space.bmp file is too big to upload to github.
+
 --------------------------------------------------------------------------------------------------------------------------
 == We're Using GitHub Under Protest ==
 
