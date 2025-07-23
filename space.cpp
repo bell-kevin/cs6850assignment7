@@ -5,7 +5,9 @@
 #include <vector>
 #include <iostream>
 #include <cmath>
+#ifdef _OPENMP
 #include <omp.h>
+#endif
 #include <cmath>
 using std::string;
 using std::ios;
