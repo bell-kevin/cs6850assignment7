@@ -74,6 +74,9 @@ Time - 1533 ms
 
 kb24850@morpheus:~/cs6850-sum25$ 
 
+the output.bmp file is too big to upload to github.
+
+
 --------------------------------------------------------------------------------------------------------------------------
 == We're Using GitHub Under Protest ==
 
