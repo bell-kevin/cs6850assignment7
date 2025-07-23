@@ -4,6 +4,7 @@
 #include <random>
 #include <vector>
 #include <iostream>
+#include <algorithm>
 #ifdef _OPENMP
 #include <omp.h>
 #endif
@@ -15,8 +16,8 @@ using std::ofstream;
 using std::vector;
 using std::cout;
 using std::endl;
-const unsigned int N{ 100'000 }; // Number of bodies
-const unsigned int WIDTH{ 10'000 }; // In meters
+const unsigned int N{ 100'000 };            // Number of bodies
+const unsigned int WIDTH{ 10'000 };         // Simulation region size in meters
 const float G = 6.674e-11f;
 const float TIME_STEP = 10000.0f;
 const float THETA = 0.5f;
@@ -133,7 +134,6 @@ void computeForce(unsigned nodeIndex, const std::vector<TreeNode>& tree, const s
 }
 int main(int argc, char ** argv)
 {
-{
 string filename = "space.bmp";
 // Open File
 ifstream fin(filename, ios::in | ios::binary);
@@ -235,55 +235,48 @@ for(unsigned int step = 0; step < numSteps; ++step) {
         bodies[i].position_y += bodies[i].velocity_y * TIME_STEP;
         bodies[i].acceleration_x = 0;
         bodies[i].acceleration_y = 0;
-        if (bodies[i].position_x < 0) bodies[i].position_x = 0;
-        if (bodies[i].position_x >= WIDTH) bodies[i].position_x = WIDTH-1;
-        if (bodies[i].position_y < 0) bodies[i].position_y = 0;
-        if (bodies[i].position_y >= WIDTH) bodies[i].position_y = WIDTH-1;
     }
+    bodies.erase(std::remove_if(bodies.begin(), bodies.end(), [](const Body& b){
+        return b.position_x < 0 || b.position_x >= WIDTH ||
+               b.position_y < 0 || b.position_y >= WIDTH;
+    }), bodies.end());
+    }
+
+    end = std::chrono::high_resolution_clock::now();
+    printf("Time - %g ms\n", duration(start,end));
+    // Write the bodies to the image
+    for (size_t i = 0; i < bodies.size(); i++) {
+        h_buffer[(int)bodies[i].position_x * width + (int)bodies[i].position_y] = 255;
+        if (bodies[i].position_x > 1.0) {
+            h_buffer[((int)bodies[i].position_x - 1) * width + (int)bodies[i].position_y] = 128;
+        }
+        if (bodies[i].position_x < width - 1) {
+            h_buffer[((int)bodies[i].position_x + 1 ) * width + (int)bodies[i].position_y] = 128;
+        }
+        if (bodies[i].position_y > 1.0) {
+            h_buffer[(int)bodies[i].position_x * width + (int)bodies[i].position_y-1] = 128;
+        }
+        if (bodies[i].position_y < width - 1) {
+            h_buffer[(int)bodies[i].position_x * width + (int)bodies[i].position_y+1] = 128;
+        }
+    }
+
+    string outputFile = "output.bmp";
+    ofstream fout;
+    fout.open(outputFile, ios::binary);
+    fin.seekg(0, ios::beg);
+    char* headers = new char[offset];
+    fin.read(headers, offset);
+    fout.seekp(0, ios::beg);
+    fout.write(headers, offset);
+    delete[] headers;
+    fout.seekp(offset, ios::beg);
+    for (int i = 0; i < filesize - offset; i++) {
+        fout.put(h_buffer[i]);
+    }
+    fout.close();
+
+    delete[] h_buffer;
+    return 0;
 }
 
-end = std::chrono::high_resolution_clock::now();
-printf("Time - %g ms\n", duration(start,end));
-// Write the bodies to the image
-for (unsigned int i = 0; i < N; i++) {
-// draw the pixel
-h_buffer[(int)bodies[i].position_x * WIDTH + (int)bodies[i].position_y] = 255;
-// Add some grayer pixels on all four sides
-if (bodies[i].position_x > 1.0) {
-h_buffer[((int)bodies[i].position_x - 1) * WIDTH + (int)bodies[i].position_y] = 128;
-}
-if (bodies[i].position_x < WIDTH - 1) {
-h_buffer[((int)bodies[i].position_x + 1 ) * WIDTH + (int)bodies[i].position_y] = 128;
-}
-if (bodies[i].position_y > 1.0) {
-h_buffer[(int)bodies[i].position_x * WIDTH + (int)bodies[i].position_y-1] = 128;
-}
-if (bodies[i].position_y < WIDTH - 1) {
-h_buffer[(int)bodies[i].position_x * WIDTH + (int)bodies[i].position_y+1] = 128;
-}
-}
-//Print out to file output.bmp
-string outputFile = "output.bmp";
-ofstream fout;
-fout.open(outputFile, ios::binary);
-// Copy of the old headers into the new output
-fin.seekg(0, ios::beg);
-// Read the data part of the file
-char* headers = new char[offset];
-fin.read(headers, offset);
-fout.seekp(0, ios::beg);
-fout.write(headers, offset);
-delete[] headers;
-fout.seekp(offset, ios::beg);
-for (int i = 0; i < filesize-offset; i++) {
-if (i < 255) {
-fout.put(i);
-} else {
-fout.put(h_buffer[i]);
-}
-}
-fout.close();
-// clean up
-delete[] h_buffer;
-}
-}
