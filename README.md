@@ -1,6 +1,27 @@
 <a name="readme-top"></a>
 
-# 
+#
+
+## Building and running with VS&nbsp;Code
+
+1. **Install a C++ compiler with OpenMP support.** On Ubuntu run
+   `sudo apt-get install build-essential libomp-19-dev`. For macOS use
+   `brew install llvm libomp`. Windows users can build in WSL or with
+   MinGW that includes OpenMP.
+2. **Open the folder in Visual Studio Code** and ensure the C/C++
+   extension is installed. Use the integrated terminal or a `tasks.json`
+   entry to compile with:
+
+   ```bash
+   g++ -O2 -fopenmp space.cpp -o space
+   ```
+3. **Place `space.bmp` in the same directory** as `space.cpp` and the
+   executable. The program looks for that exact filename at runtime.
+4. **Run the program** with:
+
+   ```bash
+   ./space
+   ```
 
 the space.bmp file is too big to upload to github.
 
