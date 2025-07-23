@@ -76,6 +76,8 @@ kb24850@morpheus:~/cs6850-sum25$
 
 the output.bmp file is too big to upload to github.
 
+my output.bmp says it's 10000 x 10000 and 95.4 MB.
+
 
 --------------------------------------------------------------------------------------------------------------------------
 == We're Using GitHub Under Protest ==
