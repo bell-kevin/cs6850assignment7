@@ -3,7 +3,8 @@
 \usepackage{graphicx}
 \begin{document}
 \title{Portable Parallel N-Body Simulation}
-\author{}
+\author{Kevin Bell}
+\date{July 2025}
 \maketitle
 \section*{Overview}
 This project implements a two-dimensional $N$-body gravitational simulation using the Barnes--Hut approximation. Bodies are represented in a quad tree so that force computation requires $O(N \log N)$ work instead of $O(N^2)$. OpenMP is used to parallelize the force computations.
