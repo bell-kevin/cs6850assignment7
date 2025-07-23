@@ -20,6 +20,8 @@
 
 the space.bmp file is too big to upload to github.
 
+### Output
+
 kb24850@morpheus:~/cs6850-sum25$ g++ -O2 -fopenmp space.cpp -o space
 
 kb24850@morpheus:~/cs6850-sum25$ OMP_NUM_THREADS=1 ./space
