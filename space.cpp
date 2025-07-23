@@ -211,6 +211,7 @@ unsigned int currentQuadTreeLength = 1;
 start = std::chrono::high_resolution_clock::now();
 unsigned int numSteps = 10;
 for(unsigned int step = 0; step < numSteps; ++step) {
+    cout << "Timestep " << step + 1 << " / " << numSteps << endl;
     currentQuadTreeLength = 1;
     quadTree[0] = TreeNode{-1,-1,0,0,0,0,(float)WIDTH,0,(float)WIDTH};
 
