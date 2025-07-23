@@ -1,0 +1,27 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\begin{document}
+\title{Portable Parallel N-Body Simulation}
+\author{}
+\maketitle
+\section*{Overview}
+This project implements a two-dimensional $N$-body gravitational simulation using the Barnes--Hut approximation. Bodies are represented in a quad tree so that force computation requires $O(N \log N)$ work instead of $O(N^2)$. OpenMP is used to parallelize the force computations.
+\section*{Method}
+The simulation uses $N=100000$ bodies confined to a $10\,000 \times 10\,000$ grid. Each timestep builds a new quad tree from the current body positions, computes accelerations in parallel, and then updates velocities and positions with a time step of $t=10\,000$~s.
+\section*{Results}
+Execution time was measured for serial ($1$ thread) and parallel ($4$ threads) runs on the same hardware. Ten timesteps were executed.
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+Threads & Time (ms)\\
+\hline
+1 & 4580.23\\
+4 & 1533\\
+\hline
+\end{tabular}
+\end{center}
+The parallel run achieved a speedup of approximately $4580.23 / 1533 \approx 2.99$.
+\section*{Output}
+After the final timestep, body positions are rendered to a bitmap file \texttt{output.bmp}. An example run produced a recognizable distribution of bodies.
+\end{document}
