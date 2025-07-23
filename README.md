@@ -22,6 +22,8 @@ the space.bmp file is too big to upload to github.
 
 ### Output
 
+kb24850@morpheus:~$ cd cs6850-sum25
+
 kb24850@morpheus:~/cs6850-sum25$ g++ -O2 -fopenmp space.cpp -o space
 
 kb24850@morpheus:~/cs6850-sum25$ OMP_NUM_THREADS=1 ./space
@@ -46,7 +48,27 @@ The first pixel is located in the bottom left. Its grayscale value is (0)
 
 The second pixel is to the right. Its grayscale value is (0)
 
-Time - 4580.23 ms
+Timestep 1 / 10
+
+Timestep 2 / 10
+
+Timestep 3 / 10
+
+Timestep 4 / 10
+
+Timestep 5 / 10
+
+Timestep 6 / 10
+
+Timestep 7 / 10
+
+Timestep 8 / 10
+
+Timestep 9 / 10
+
+Timestep 10 / 10
+
+Time - 4614 ms
 
 kb24850@morpheus:~/cs6850-sum25$ OMP_NUM_THREADS=4 ./space
 
@@ -70,7 +92,71 @@ The first pixel is located in the bottom left. Its grayscale value is (0)
 
 The second pixel is to the right. Its grayscale value is (0)
 
-Time - 1533 ms
+Timestep 1 / 10
+
+Timestep 2 / 10
+
+Timestep 3 / 10
+
+Timestep 4 / 10
+
+Timestep 5 / 10
+
+Timestep 6 / 10
+
+Timestep 7 / 10
+
+Timestep 8 / 10
+
+Timestep 9 / 10
+
+Timestep 10 / 10
+
+Time - 1565.21 ms
+
+kb24850@morpheus:~/cs6850-sum25$ ./space
+
+header: BM
+
+filesize: 100001162
+
+dummy 0
+
+offset: 1162
+
+The width: 10000
+
+The height: 10000
+
+The number of bits per pixel: 8
+
+This bitmap appears to be a grayscale image with 8 bits per pixel
+
+The first pixel is located in the bottom left. Its grayscale value is (0)
+
+The second pixel is to the right. Its grayscale value is (0)
+
+Timestep 1 / 10
+
+Timestep 2 / 10
+
+Timestep 3 / 10
+
+Timestep 4 / 10
+
+Timestep 5 / 10
+
+Timestep 6 / 10
+
+Timestep 7 / 10
+
+Timestep 8 / 10
+
+Timestep 9 / 10
+
+Timestep 10 / 10
+
+Time - 430.56 ms
 
 kb24850@morpheus:~/cs6850-sum25$ 
 
