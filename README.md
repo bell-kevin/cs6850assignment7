@@ -3,12 +3,7 @@
 #
 
 ## Building and running with VS&nbsp;Code
-
-1. **Install a C++ compiler with OpenMP support.** On Ubuntu run
-   `sudo apt-get install build-essential libomp-19-dev`. For macOS use
-   `brew install llvm libomp`. Windows users can build in WSL or with
-   MinGW that includes OpenMP.
-2. **Open the folder in Visual Studio Code** and ensure the C/C++
+**Open the folder in Visual Studio Code** and ensure the C/C++
    extension is installed. Use the integrated terminal or a `tasks.json`
    entry to compile with:
 
@@ -24,6 +19,58 @@
    ```
 
 the space.bmp file is too big to upload to github.
+
+kb24850@morpheus:~/cs6850-sum25$ g++ -O2 -fopenmp space.cpp -o space
+
+kb24850@morpheus:~/cs6850-sum25$ OMP_NUM_THREADS=1 ./space
+
+header: BM
+
+filesize: 100001162
+
+dummy 0
+
+offset: 1162
+
+The width: 10000
+
+The height: 10000
+
+The number of bits per pixel: 8
+
+This bitmap appears to be a grayscale image with 8 bits per pixel
+
+The first pixel is located in the bottom left. Its grayscale value is (0)
+
+The second pixel is to the right. Its grayscale value is (0)
+
+Time - 4580.23 ms
+
+kb24850@morpheus:~/cs6850-sum25$ OMP_NUM_THREADS=4 ./space
+
+header: BM
+
+filesize: 100001162
+
+dummy 0
+
+offset: 1162
+
+The width: 10000
+
+The height: 10000
+
+The number of bits per pixel: 8
+
+This bitmap appears to be a grayscale image with 8 bits per pixel
+
+The first pixel is located in the bottom left. Its grayscale value is (0)
+
+The second pixel is to the right. Its grayscale value is (0)
+
+Time - 1533 ms
+
+kb24850@morpheus:~/cs6850-sum25$ 
 
 --------------------------------------------------------------------------------------------------------------------------
 == We're Using GitHub Under Protest ==
