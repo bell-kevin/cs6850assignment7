@@ -4,7 +4,6 @@
 #include <random>
 #include <vector>
 #include <iostream>
-#include <cmath>
 #ifdef _OPENMP
 #include <omp.h>
 #endif
@@ -195,7 +194,6 @@ if (numBitsPerPixel == 24) {
 vector<Body> bodies(N);
 std::mt19937 generator (0); // Give the same seed every time, allows consistent results for verification.
 std::uniform_real_distribution<float> distribution( 0, WIDTH-1 );
-int number = distribution(generator);
 for (int i = 0; i < N; i++) {
 bodies[i].position_x = distribution(generator);
 bodies[i].position_y = distribution(generator);
